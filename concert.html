@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Concert tickets demo</title>
+<meta name="claude:search" content="A demo concert ticket booking site. Buyers pick General or VIP tickets and get a QR ticket after a simulated payment; organisers see sales and check tickets in at the gate.">
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800&family=Karla:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+<nav>
+<button data-v="buy">Buy tickets</button>
+<button data-v="admin">Sales</button>
+<button data-v="gate">Gate check-in</button>
+</nav>
+
+<section id="buy">
+<h1>प्राचीन kapilvastu music concert</h1>
+<img id="poster" src="concert.jpg.jpg" alt="Event poster: A&amp;A Events presents Kapilvastu, with AXIX, Vyoma and Basan &amp; the Crews, 2 January 2027" style="display:block;width:100%;border-radius:12px">
+<div class="stub"><p>Saturday evening, 2 January 2027 (पुष १८). AXIX, Vyoma and Basan &amp; the Crews. Presented by A&amp;A Events.</p></div>
+<div class="stub" style="background:transparent">
+<label>Ticket type<select id="type"></select></label>
+<label>Quantity (up to 6 per phone number)<input id="qty" type="number" min="1" max="6" value="1"></label>
+<label>Name<input id="name" autocomplete="name"></label>
+<label>Phone (10 digits)<input id="phone" inputmode="numeric" autocomplete="tel"></label>
+<label>Email<input id="email" type="email" autocomplete="email"></label>
+<p id="total"></p>
+<button class="go" id="pay">Pay (simulated)</button>
+<p id="msg" role="status"></p>
+</div>
+<div id="tickets"></div>
+</section>
+
+<section id="admin" hidden>
+<h2>Sales</h2>
+<p id="summary"></p>
+<div class="wrap"><table id="list"></table></div>
+</section>
+
+<section id="gate" hidden>
+<h2>Gate check-in</h2>
+<label>Ticket code<input id="code" autocapitalize="characters"></label>
+<button class="go" id="check">Check in</button>
+<h2 id="result" role="status"></h2>
+</section>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
